@@ -465,7 +465,7 @@ with tab4:
         st.markdown(
             "- Production: Based on Leonie Swann's novel *Three Bags Full*, this comedy-mystery follows a flock of sheep trying to solve the murder of their shepherd (Hugh Jackman). Produced by Working Title Films and Lord Miller Productions."
         )
-        st.markdown("**The BoxOfficeIQ predictor was within 3 million dollars for both the domestic and worldwide prediction.**")
+        st.markdown("**The BoxOfficeIQ predictor was within 3 million dollars for both the domestic and worldwide prediction. The actual film cashed in ~66M at the Domestic Box Office and BOXOFFICEIQ predicted 69M. The film made ~133.1M worldwide and BOXOFFICEIQ predicted 130.5M.**")
 
 # ==========================================================
 # TAB 5: TOP 10 HIGHEST-GROSSING & TOP 10 BIGGEST FLOPS
