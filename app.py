@@ -145,3 +145,4 @@ with tab1:
         st.markdown(
             "<h2 style='text-align: center; font-weight: 900; letter-spacing: 0.08em; margin-bottom: 0;'>HOME</h2>",
             unsafe_allow_html
+        )
