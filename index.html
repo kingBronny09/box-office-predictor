@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎬 BOXOFFICEIQ</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-dark: #090612;
+      --card-bg: rgba(14, 11, 24, 0.85);
+      --border-glass: rgba(255, 255, 255, 0.2);
+      --green: #10B981;
+      --red: #EF4444;
+      --text-main: #FFFFFF;
+      --text-muted: rgba(255, 255, 255, 0.68);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 10% 90%, rgba(16, 185, 129, 0.45), transparent 45%),
+        radial-gradient(circle at 90% 10%, rgba(168, 85, 247, 0.45), transparent 45%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      padding: 24px 16px 64px;
+    }
+
+    .top-left-brand {
+      position: fixed;
+      top: 18px;
+      left: 24px;
+      z-index: 9999;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: #FFFFFF;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      user-select: none;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 36px auto 0;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: #FFFFFF;
+    }
+
+    .tab-btn.active {
+      color: #FFFFFF;
+      border-bottom: 3px solid #FFFFFF;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .spacer-96 {
+      height: 72px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .home-title {
+      text-align: center;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      margin: 16px 0;
+    }
+
+    p, li {
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    .caption {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-top: 6px;
+    }
+
+    .form-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-row label {
+      font-weight: 700;
+      flex: 1.3;
+    }
+
+    .form-control {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      color: #FFFFFF;
+      padding: 10px 12px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .slider-val {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      color: #FFFFFF;
+    }
+
+    .btn-white {
+      width: 100%;
+      background: #FFFFFF;
+      color: #090612;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-white:hover {
+      opacity: 0.9;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0;
+    }
+
+    .result-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .green { color: var(--green); }
+    .red { color: var(--red); }
+
+    .metrics-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 12px 0;
+    }
+
+    .metrics-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    @media (max-width: 650px) {
+      .form-row { flex-direction: column; align-items: stretch; }
+      .form-control { align-items: stretch; }
+      .metrics-grid-4 { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-left-brand">🎬 BOXOFFICEIQ</div>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab(event, 'tab-home')">HOME</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-predictor')">PREDICTOR</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-mc')">MONTE CARLO</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-accurate')">ACCURATELY PREDICTED FILMS</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-top10')">TOP 10</button>
+    </div>
+
+    <!-- TAB 1: HOME -->
+    <div id="tab-home" class="tab-panel active">
+      <div class="card">
+        <h2 class="home-title">HOME</h2>
+        <hr />
+        <p><strong>BOXOFFICEIQ</strong> is a data-driven box office forecasting and movie analytics platform built to predict a film's final theatrical run and studio profitability right after its opening weekend.</p>
+        <p><strong>What You Can Do Here:</strong></p>
+        <ul>
+          <li><strong>Predict Final Box Office &amp; Studio ROI (<code>PREDICTOR</code>):</strong> Plug in any movie's production budget, domestic opening weekend gross, and opening-night CinemaScore to forecast its final Domestic Gross, Worldwide Gross, and whether it clears Hollywood's 2.5× break-even threshold.</li>
+          <li><strong>Simulate Thousands of Box Office Outcomes (<code>MONTE CARLO</code>):</strong> Run up to 10,000 simulated theatrical runs to visualize best-case, worst-case, and profit probability distributions.</li>
+          <li><strong>Explore Real-World Accuracy (<code>ACCURATELY PREDICTED FILMS</code>):</strong> See side-by-side examples of modern theatrical releases where BOXOFFICEIQ's opening-weekend projections closely matched actual final box office totals.</li>
+          <li><strong>Browse All-Time Records (<code>TOP 10</code>):</strong> Compare the 10 highest-grossing global blockbusters in cinema history against the 10 biggest studio box office flops.</li>
+        </ul>
+        <hr />
+        <div class="caption">Select the <strong>PREDICTOR</strong> or <strong>MONTE CARLO</strong> tab at the top to test a movie, or explore the historical charts across the navigation bar.</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: PREDICTOR -->
+    <div id="tab-predictor" class="tab-panel">
+      <div class="card">
+        <h2>PREDICTOR AND ROI PREDICTION</h2>
+        <hr />
+
+        <div class="form-row">
+          <label for="pred-budget">Production Budget ($M):</label>
+          <div class="form-control">
+            <input type="number" id="pred-budget" min="0.2" max="700" step="5" value="100" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="pred-opening">Domestic Opening Weekend Gross ($M):</label>
+          <div class="form-control">
+            <input type="number" id="pred-opening" min="0.03" max="450" step="1" value="50" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="pred-grade">Audience Score (CinemaScore):</label>
+          <div class="form-control">
+            <span class="slider-val" id="pred-grade-label">C+</span>
+            <input type="range" id="pred-grade" min="0" max="12" step="1" value="6" oninput="updateGradeLabel('pred-grade', 'pred-grade-label')" />
+          </div>
+        </div>
+
+        <button class="btn-white" onclick="runPredictor()">PREDICT</button>
+
+        <div id="pred-placeholder" class="caption" style="margin-top: 14px;">
+          Adjust the budget of your desired film, adjust the opening weekend sales, and CinemaScore above, then click <strong>PREDICT</strong>.
+        </div>
+
+        <div id="pred-results" style="display: none;">
+          <hr />
+          <div class="result-row">
+            <strong>PREDICTED TOTAL DOMESTIC GROSS:</strong>
+            <span class="result-val" id="res-dom">$0.0 Million</span>
+          </div>
+          <div class="result-row">
+            <strong>PREDICTED WORLDWIDE GROSS:</strong>
+            <span class="result-val" id="res-ww">$0.0 Million</span>
+          </div>
+          <div class="result-row">
+            <strong>ESTIMATED STUDIO ROI:</strong>
+            <span class="result-val" id="res-roi">0.0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="spacer-96"></div>
+
+      <div class="card">
+        <h2>HOW THIS PREDICTOR WORKS &amp; ACCURACY</h2>
+        <hr />
+        <p><strong>1. The Model &amp; Training Data</strong></p>
+        <p>This predictor uses <strong>multivariable linear regression</strong> trained on <strong>a large amount of modern wide-release movies</strong> (spanning from $10M horror hits to $2B blockbusters, as well as major box office flops). It weighs three key opening-weekend signals:</p>
+        <ul>
+          <li><strong>Domestic Opening Weekend ($M):</strong> This is easily the strongest predictor of total theatrical momentum.</li>
+          <li><strong>Production Budget ($M):</strong> Captures studio marketing scale and global release footprint.</li>
+          <li><strong>Opening-Night CinemaScore (F to A+):</strong> It may not seem like a big deal, but a single grade step adds roughly <strong>+$17.9M</strong> domestically and <strong>+$41.8M</strong> worldwide.</li>
+        </ul>
+
+        <hr />
+        <p><strong>2. Model Accuracy (R² Fit)</strong></p>
+        <div class="metrics-grid-2">
+          <div class="metric-box">
+            <div class="metric-label">Domestic Box Office Accuracy (R²)</div>
+            <div class="metric-value">86.5%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Worldwide Box Office Accuracy (R²)</div>
+            <div class="metric-value">79.6%</div>
+          </div>
+        </div>
+        <div class="caption">An R² of 86.5% means these three inputs explain over four-fifths of the variation in final domestic box office totals. Worldwide accuracy (79.6%) is slightly lower because certain franchises over-perform internationally relative to their domestic debut.</div>
+        <p><strong>Essentially what this means is that our Domestic Box Office Predictor is ~87% accurate and our Worldwide Box Office Predictor is ~80% accurate. We are constantly updating our database and adding data to make it as accurate as possible.</strong></p>
+
+        <hr />
+        <p><strong>3. How Studio ROI is Calculated</strong></p>
+        <p>Movie theaters keep roughly <strong>50% of ticket sales</strong>, and studios spend millions on global marketing on top of production costs. Ben Affleck famously said that a film normally must make 4× its budget to break even. This can be true in some cases, but we still follow Hollywood's Break-Even Rule. Following Hollywood's standard <strong>2.5× Break-Even Rule</strong>, a film generally needs to earn <strong>2.5 times its production budget</strong> worldwide just to break even before turning a theatrical profit.</p>
+      </div>
+    </div>
+
+    <!-- TAB 3: MONTE CARLO -->
+    <div id="tab-mc" class="tab-panel">
+      <div class="card">
+        <h2>MONTE CARLO SIMULATION</h2>
+        <div class="caption">Simulates thousands of possible theatrical runs using our regression model's unexplained variance to measure downside risk, upside potential, and profit odds.</div>
+        <hr />
+
+        <div class="form-row">
+          <label for="mc-budget">Production Budget ($M):</label>
+          <div class="form-control">
+            <input type="number" id="mc-budget" min="0.2" max="700" step="5" value="100" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="mc-opening">Domestic Opening Weekend Gross (\$M):</label>
+          <div class="form-control">
+            <input type="number" id="mc-opening" min="0.03" max="450" step="1" value="50" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="mc-grade">Audience Score (CinemaScore):</label>
+          <div class="form-control">
+            <span class="slider-val" id="mc-grade-label">C+</span>
+            <input type="range" id="mc-grade" min="0" max="12" step="1" value="6" oninput="updateGradeLabel('mc-grade', 'mc-grade-label')" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="mc-sims">Number of Simulated Runs:</label>
+          <div class="form-control">
+            <span class="slider-val" id="mc-sims-label">2,000</span>
+            <input type="range" id="mc-sims" min="0" max="21" step="1" value="5" oninput="updateSimsLabel()" />
+          </div>
+        </div>
+
+        <button class="btn-white" onclick="runMonteCarlo()">RUN SIMULATION</button>
+
+        <div id="mc-placeholder" class="caption" style="margin-top: 14px;">
+          Set your film's parameters and number of simulations above, then click <strong>RUN SIMULATION</strong>.
+        </div>
+
+        <div id="mc-results" style="display: none;">
+          <hr />
+          <div class="metrics-grid-4">
+            <div class="metric-box">
+              <div class="metric-label">10th % (Low)</div>
+              <div class="metric-value" id="mc-p10">\$0M</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Median (50th %)</div>
+              <div class="metric-value" id="mc-p50">\$0M</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">90th % (High)</div>
+              <div class="metric-value" id="mc-p90">\$0M</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Odds of Profit</div>
+              <div class="metric-value" id="mc-odds">0.0%</div>
+            </div>
+          </div>
+
+          <p><strong>Simulated Worldwide Gross Distribution (\$M)</strong></p>
+          <canvas id="mcChart" height="170"></canvas>
+          <div class="caption" id="mc-summary-caption"></div>
+        </div>
+      </div>
+
+      <div class="spacer-96"></div>
+
+      <div class="card">
+        <h2>HOW THIS SIMULATION WORKS &amp; HOW TO READ THE GRAPH</h2>
+        <hr />
+        <p><strong>1. What the Simulation Actually Does</strong></p>
+        <p>Instead of giving you just one single number, a <strong>Monte Carlo simulation</strong> releases your movie thousands of times to show all the realistic ways its theatrical run could play out:</p>
+        <ul>
+          <li><strong>Starts with the Baseline Prediction:</strong> First, it calculates the average expected box office using our regression model.</li>
+          <li><strong>Adds Real-World Unpredictability:</strong> Two movies with the same opening weekend rarely finish with the exact same total—one might catch great word-of-mouth or a holiday boost, while another drops fast against tough competition. Because ~13.5% of Domestic outcomes and ~20.4% of Worldwide outcomes come from real-world surprises outside our model, each simulated run randomly bumps the total up or down along a realistic bell curve.</li>
+          <li><strong>Keeps Results Realistic:</strong> Every simulated run ensures a movie never finishes with less domestic money than its opening weekend, and never finishes with less worldwide money than its domestic total.</li>
+        </ul>
+
+        <hr />
+        <p><strong>2. What the 4 Numbers Mean</strong></p>
+        <ul>
+          <li><strong>10th % (Low):</strong> The <em>bad-luck</em> scenario—90% of simulated runs do better than this number, and only 10% do worse.</li>
+          <li><strong>Median (50th %):</strong> The middle-of-the-road outcome—half of the simulations finish higher, and half finish lower.</li>
+          <li><strong>90th % (High):</strong> The <em>best-case breakout</em> scenario—only the top 10% of simulated runs reach or beat this total.</li>
+          <li><strong>Odds of Profit:</strong> The exact percentage of simulated runs that earned enough worldwide to beat Hollywood's <strong>2.5× Production Budget</strong> break-even rule.</li>
+        </ul>
+
+        <hr />
+        <p><strong>3. How to Read the Graph</strong></p>
+        <ul>
+          <li><strong>Left to Right (Horizontal Axis):</strong> Shows possible final worldwide box office totals from lowest on the left to highest on the right.</li>
+          <li><strong>Bar Height (Vertical Axis):</strong> Shows how many simulated runs landed in each dollar range—the tallest bars in the middle are the most likely outcomes.</li>
+          <li><strong>Red Bars vs. Green Bars:</strong> <strong>Red bars</strong> represent runs that finished <em>below</em> the 2.5× break-even target (studio loss), while <strong>emerald green bars</strong> represent runs that cleared <em>above</em> break-even (profitable). If almost the entire curve is green, the film is a safe bet; if it's split down the middle, it's a toss-up.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TAB 4: ACCURATELY PREDICTED FILMS -->
+    <div id="tab-accurate" class="tab-panel">
+      <div class="card">
+        <h2>ACCURATELY PREDICTED FILMS</h2>
+        <hr />
+        <div class="caption">Coming soon — times when the predictor accurately predicted the film's box office numbers.</div>
+      </div>
+    </div>
+
+    <!-- TAB 5: TOP 10 -->
+    <div id="tab-top10" class="tab-panel">
+      <div class="card">
+        <h2>🏆 TOP 10 HIGHEST-GROSSING FILMS OF ALL TIME</h2>
+        <div class="caption">Unadjusted worldwide theatrical box office totals.</div>
+        <hr />
+        <table>
+          <thead>
+            <tr><th>Rank</th><th>Film</th><th>Worldwide</th><th>Budget</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>#1</strong></td><td><strong>Avatar (2009)</strong></td><td class="green"><strong>\$2.923B</strong></td><td>\$237M</td></tr>
+            <tr><td><strong>#2</strong></td><td><strong>Avengers: Endgame (2019)</strong></td><td class="green"><strong>\$2.799B</strong></td><td>\$356M</td></tr>
+            <tr><td><strong>#3</strong></td><td><strong>Avatar: The Way of Water (2022)</strong></td><td class="green"><strong>\$2.320B</strong></td><td>\$350M</td></tr>
+            <tr><td><strong>#4</strong></td><td><strong>Titanic (1997)</strong></td><td class="green"><strong>\$2.264B</strong></td><td>\$200M</td></tr>
+            <tr><td><strong>#5</strong></td><td><strong>Ne Zha 2 (2025)</strong></td><td class="green"><strong>\$2.150B</strong></td><td>\$80M</td></tr>
+            <tr><td><strong>#6</strong></td><td><strong>Star Wars: The Force Awakens (2015)</strong></td><td class="green"><strong>\$2.071B</strong></td><td>\$447M</td></tr>
+            <tr><td><strong>#7</strong></td><td><strong>Avengers: Infinity War (2018)</strong></td><td class="green"><strong>\$2.052B</strong></td><td>\$325M</td></tr>
+            <tr><td><strong>#8</strong></td><td><strong>Spider-Man: No Way Home (2021)</strong></td><td class="green"><strong>\$1.922B</strong></td><td>\$200M</td></tr>
+            <tr><td><strong>#9</strong></td><td><strong>Inside Out 2 (2024)</strong></td><td class="green"><strong>\$1.699B</strong></td><td>\$200M</td></tr>
+            <tr><td><strong>#10</strong></td><td><strong>Jurassic World (2015)</strong></td><td class="green"><strong>\$1.671B</strong></td><td>\$150M</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="spacer-96"></div>
+      <p>When talking about the Top 10 Highest Grossing, it's hard not to mention the stinkers. Here are the...</p>
+
+      <div class="card">
+        <h2>📉 TOP 10 BIGGEST WORLDWIDE BOX OFFICE FLOPS</h2>
+        <div class="caption">Ranked by estimated unadjusted studio net loss (accounting for production budget, marketing, and theater cuts).</div>
+        <hr />
+        <table>
+          <thead>
+            <tr><th>Rank</th><th>Film</th><th>Worldwide</th><th>Budget</th><th>Est. Loss</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>#1</strong></td><td><strong>The Marvels (2023)</strong></td><td>\$206.1M</td><td>\$270M</td><td class="red"><strong>-\$237M</strong></td></tr>
+            <tr><td><strong>#2</strong></td><td><strong>John Carter (2012)</strong></td><td>\$284.1M</td><td>\$264M</td><td class="red"><strong>-\$200M</strong></td></tr>
+            <tr><td><strong>#3</strong></td><td><strong>Strange World (2022)</strong></td><td>\$73.6M</td><td>\$180M</td><td class="red"><strong>-\$197M</strong></td></tr>
+            <tr><td><strong>#4</strong></td><td><strong>The Lone Ranger (2013)</strong></td><td>\$260.5M</td><td>\$225M</td><td class="red"><strong>-\$190M</strong></td></tr>
+            <tr><td><strong>#5</strong></td><td><strong>Mortal Engines (2018)</strong></td><td>\$83.7M</td><td>\$110M</td><td class="red"><strong>-\$175M</strong></td></tr>
+            <tr><td><strong>#6</strong></td><td><strong>The Flash (2023)</strong></td><td>\$271.3M</td><td>\$200M</td><td class="red"><strong>-\$155M</strong></td></tr>
+            <tr><td><strong>#7</strong></td><td><strong>King Arthur: Legend of the Sword (2017)</strong></td><td>\$148.7M</td><td>\$175M</td><td class="red"><strong>-\$153M</strong></td></tr>
+            <tr><td><strong>#8</strong></td><td><strong>Jungle Cruise (2021)</strong></td><td>\$220.9M</td><td>\$200M</td><td class="red"><strong>-\$150M</strong></td></tr>
+            <tr><td><strong>#9</strong></td><td><strong>Joker: Folie à Deux (2024)</strong></td><td>\$206.4M</td><td>\$190M</td><td class="red"><strong>-\$144M</strong></td></tr>
+            <tr><td><strong>#10</strong></td><td><strong>Mars Needs Moms (2011)</strong></td><td>\$39.0M</td><td>\$150M</td><td class="red"><strong>-\$144M</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const M1_DOM = 3.332504304;
+    const M2_DOM = 0.1631975235;
+    const M3_DOM = 17.93605272;
+    const B_DOM  = -170.858763;
+
+    const M1_WW = 7.40580118;
+    const M2_WW = 1.31420456;
+    const M3_WW = 41.83655214;
+    const B_WW  = -501.0544971;
+
+    const GRADES = ["F", "D-", "D", "D+", "C-", "C", "C+", "B-", "B", "B+", "A-", "A", "A+"];
+    const SIM_OPTIONS = [10, 100, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500, 7000, 7500, 8000, 8500, 9000, 9500, 10000];
+
+    let mcChartInstance = null;
+
+    function openTab(evt, tabId) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+
+    function updateGradeLabel(sliderId, labelId) {
+      const idx = parseInt(document.getElementById(sliderId).value, 10);
+      document.getElementById(labelId).textContent = GRADES[idx];
+    }
+
+    function updateSimsLabel() {
+      const idx = parseInt(document.getElementById("mc-sims").value, 10);
+      document.getElementById("mc-sims-label").textContent = SIM_OPTIONS[idx].toLocaleString();
+    }
+
+    function runPredictor() {
+      const budget = parseFloat(document.getElementById("pred-budget").value) || 100;
+      const opening = parseFloat(document.getElementById("pred-opening").value) || 50;
+      const scoreNum = parseInt(document.getElementById("pred-grade").value, 10);
+
+      let predDom = (M1_DOM * opening) + (M2_DOM * budget) + (M3_DOM * scoreNum) + B_DOM;
+      predDom = Math.max(opening, predDom);
+
+      let predWw = (M1_WW * opening) + (M2_WW * budget) + (M3_WW * scoreNum) + B_WW;
+      predWw = Math.max(predDom, predWw);
+
+      const breakEven = budget * 2.5;
+      const roiPct = ((predWw - breakEven) / breakEven) * 100;
+
+      document.getElementById("res-dom").textContent = `$${predDom.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} Million`;
+      document.getElementById("res-ww").textContent = `$${predWw.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} Million`;
+
+      const roiEl = document.getElementById("res-roi");
+      if (roiPct >= 0) {
+        roiEl.className = "result-val green";
+        roiEl.textContent = `+${roiPct.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% (Profitable)`;
+      } else {
+        roiEl.className = "result-val red";
+        roiEl.textContent = `${roiPct.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% (Below Break-Even)`;
+      }
+
+      document.getElementById("pred-placeholder").style.display = "none";
+      document.getElementById("pred-results").style.display = "block";
+    }
+
+    function randNormal(mean, std) {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return mean + std * Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
+
+    function
