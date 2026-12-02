@@ -155,8 +155,8 @@ with tab1:
         st.divider()
 
         st.markdown(
-            "**BOXOFFICEIQ** is a data-driven box office forecasting and movie analytics platform built to predict "
-            "a film's final theatrical run and studio profitability right after its opening weekend."
+            "**BOXOFFICEIQ** is a data-driven box office forecasting and movie analytics passion-project built to predict "
+            "a film's final theatrical run and studio profitability right after its opening weekend. We also have a Monte Carlo simulator that is still in development."
         )
 
         st.markdown("**What You Can Do Here:**")
