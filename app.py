@@ -459,7 +459,6 @@ with tab4:
         st.subheader("🎯 ACCURATELY PREDICTED FILMS")
         st.caption("Real-world theatrical releases where BOXOFFICEIQ's opening-weekend model closely matched final box office totals.")
         st.divider()
-
         st.markdown("### The Sheep Detectives (2026)")
         st.caption("Released May 8, 2026 • Directed by Kyle Balda • Written by Craig Mazin • Starring Hugh Jackman & Emma Thompson • Amazon MGM Studios")
 
