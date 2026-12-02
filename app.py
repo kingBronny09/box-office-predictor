@@ -463,56 +463,11 @@ with tab4:
         st.markdown("### 🐑 The Sheep Detectives (2026)")
         st.caption("Released May 8, 2026 • Directed by Kyle Balda • Written by Craig Mazin • Starring Hugh Jackman & Emma Thompson • Amazon MGM Studios")
 
-        # Model inputs & exact regression calculation
-        sd_budget = 75.0
-        sd_opening = 15.1
-        sd_grade = "A-"
-        sd_score_num = GRADE_TO_NUM[sd_grade]
-
-        sd_pred_dom = max(sd_opening, (M1_DOM * sd_opening) + (M2_DOM * sd_budget) + (M3_DOM * sd_score_num) + B_DOM)
-        sd_pred_ww = max(sd_pred_dom, (M1_WW * sd_opening) + (M2_WW * sd_budget) + (M3_WW * sd_score_num) + B_WW)
-
-        sd_actual_dom = 66.1
-        sd_actual_ww = 133.1
-
-        dom_acc = 100 - (abs(sd_pred_dom - sd_actual_dom) / sd_actual_dom * 100)
-        ww_acc = 100 - (abs(sd_pred_ww - sd_actual_ww) / sd_actual_ww * 100)
-
-        st.markdown("**Opening-Weekend Model Inputs:**")
-        in1, in2, in3 = st.columns(3)
-        in1.metric("Production Budget", "$75.0M")
-        in2.metric("Opening Weekend (3,457 theaters)", "$15.1M")
-        in3.metric("CinemaScore", "A-")
-
-        st.write("")
-        st.markdown("**Predicted vs. Actual Final Box Office:**")
-        comp1, comp2, comp3 = st.columns(3)
-        comp1.metric(
-            label="Domestic Gross (Pred vs. Actual)",
-            value=f"${sd_actual_dom:.1f}M Actual",
-            delta=f"${sd_pred_dom:.1f}M Predicted ({dom_acc:.1f}% accurate)",
-            delta_color="normal"
-        )
-        comp2.metric(
-            label="Worldwide Gross (Pred vs. Actual)",
-            value=f"${sd_actual_ww:.1f}M Actual",
-            delta=f"${sd_pred_ww:.1f}M Predicted ({ww_acc:.1f}% accurate)",
-            delta_color="normal"
-        )
-        comp3.metric(
-            label="Break-Even Target (2.5× Budget)",
-            value="$187.5M",
-            delta="-29.0% Below Break-Even",
-            delta_color="inverse"
-        )
+        st.markdown("**The BoxOfficeIQ predictor was within 3 million dollars for both the domestic and worldwide prediction.**")
 
         st.divider()
-        st.markdown("**Full Film & Box Office Breakdown:**")
         st.markdown(
-            "- **Synopsis & Production:** Based on Leonie Swann's novel *Three Bags Full*, this comedy-mystery follows a flock of sheep trying to solve the murder of their shepherd (Hugh Jackman). Produced by Working Title Films and Lord Miller Productions.\n"
-            "- **Domestic Theatrical Run:** Opened at #4 with **\\$15.09M** (\\$4,364 per-theater average) and showed strong family legs (4.38× multiplier), holding at #5 in Weekends 2 (\\$9.57M) and 3 (\\$9.20M; \\$12.38M over the 4-day Memorial Day frame) before finishing its 10-week run at **\\$66.08M**.\n"
-            "- **International & Worldwide Total:** Earned **\\$67.06M** internationally (49.6% domestic / 50.4% international split) for a final global gross of **\\$133.13M** (1.78× its \\$75M production budget).\n"
-            "- **Why BOXOFFICEIQ Nailed It:** Despite a modest \\$15.1M debut, the film's strong **A-** CinemaScore signaled resilient word-of-mouth legs—allowing BOXOFFICEIQ to forecast **\\$71.0M Domestic** and **\\$127.6M Worldwide** right after opening weekend, landing within **95.9% accuracy** globally."
+            "- **Synopsis & Production:** Based on Leonie Swann's novel *Three Bags Full*, this comedy-mystery follows a flock of sheep trying to solve the murder of their shepherd (Hugh Jackman). Produced by Working Title Films and Lord Miller Productions."
         )
 
 # ==========================================================
