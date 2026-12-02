@@ -182,4 +182,4 @@ with tab2:
         st.divider()
 
         with st.form("predictor_form"):
-            col1_lbl, col1_in = st.columns([1.4, 1], vertical_alignment="center
+            col1_lbl, col1_in = st.columns([1.4, 1], vertical_alignment="center"
