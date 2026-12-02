@@ -502,7 +502,7 @@ with tab5:
         top_10_flops = [
             {"rank": "#1", "title": "The Marvels (2023)", "worldwide": "$206.1M", "budget": "$270M", "loss": "-$237M"},
             {"rank": "#2", "title": "John Carter (2012)", "worldwide": "$284.1M", "budget": "$264M", "loss": "-$200M"},
-            {"rank": "#3", "title": "Strange World (2022)", "worldwide": "$73.6M", "budget": "$180M", "loss": "-$197M"},
+            {"rank": "#3", "title": "Strange World (2022) (horrendous film do not watch)", "worldwide": "$73.6M", "budget": "$180M", "loss": "-$197M"},
             {"rank": "#4", "title": "The Lone Ranger (2013)", "worldwide": "$260.5M", "budget": "$225M", "loss": "-$190M"},
             {"rank": "#5", "title": "Mortal Engines (2018)", "worldwide": "$83.7M", "budget": "$110M", "loss": "-$175M"},
             {"rank": "#6", "title": "The Flash (2023)", "worldwide": "$271.3M", "budget": "$200M", "loss": "-$155M"},
