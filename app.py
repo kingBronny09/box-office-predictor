@@ -161,12 +161,12 @@ with tab1:
 
         st.markdown("**What You Can Do Here:**")
         st.markdown(
-            "- **Predict Final Box Office & Studio ROI (PREDICTOR):** Plug in any movie's production budget, domestic opening weekend gross, "
+            "- **Predict Box Office(PREDICTOR):** Plug in any movie's production budget, domestic opening weekend gross, "
             "and opening-night CinemaScore to forecast its final Domestic Gross, Worldwide Gross, and whether it clears Hollywood's 2.5× break-even threshold.\n"
-            "- **Simulate Thousands of Box Office Outcomes (MONTE CARLO):** Run up to 10,000 simulated theatrical runs to visualize best-case, "
-            "worst-case, and profit probability distributions.\n"
-            "- **Explore Real-World Accuracy (ACCURATELY PREDICTED FILMS):** See side-by-side examples of modern theatrical releases where "
-            "BOXOFFICEIQ's opening-weekend projections closely matched actual final box office totals.\n"
+            "- **Simulate Thousands of Box Office Outcomes(MONTE CARLO):** Run up to 10,000 simulated theatrical runs to visualize best-case, "
+            "worst-case, and profit probability distributions.A classic Monte Carlo ismulation.\n"
+            "- **Explore Real-World Accuracy(ACCURATELY PREDICTED FILMS):** See side-by-side examples of modern theatrical releases where "
+            "BOXOFFICEIQ's opening-weekend projections closely or nearly perfectly matched actual final box office totals.\n"
             "- **Browse All-Time Records (TOP 10):** Compare the 10 highest-grossing global blockbusters in cinema history against the 10 biggest studio box office flops."
         )
 
