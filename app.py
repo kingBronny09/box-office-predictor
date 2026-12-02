@@ -463,7 +463,7 @@ with tab4:
         st.caption("Released May 8, 2026 • Directed by Kyle Balda • Written by Craig Mazin • Starring Hugh Jackman & Emma Thompson • Amazon MGM Studios")
 
         st.markdown(
-            "- **Synopsis & Production:** Based on Leonie Swann's novel *Three Bags Full*, this comedy-mystery follows a flock of sheep trying to solve the murder of their shepherd (Hugh Jackman). Produced by Working Title Films and Lord Miller Productions."
+            "- Production: Based on Leonie Swann's novel *Three Bags Full*, this comedy-mystery follows a flock of sheep trying to solve the murder of their shepherd (Hugh Jackman). Produced by Working Title Films and Lord Miller Productions."
         )
         st.markdown("**The BoxOfficeIQ predictor was within 3 million dollars for both the domestic and worldwide prediction.**")
 
